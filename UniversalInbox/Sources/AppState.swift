@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Security
 
 /// Shared observable state for the app UI and persistence coordination.
 @MainActor
@@ -28,17 +29,30 @@ final class AppState {
     private let apiKeyService = "com.universalinbox.openai"
     private let apiKeyAccount = "openai_api_key"
 
+    /// Backward-compatible initializer label used in previews/tests.
+    convenience init(
+        defaults: UserDefaults = .standard,
+        cloudKitManager: CloudKitManager = .shared,
+        loadCloud: Bool
+    ) {
+        self.init(
+            defaults: defaults,
+            cloudKitManager: cloudKitManager,
+            loadCloudOnLaunch: loadCloud
+        )
+    }
+
     init(
         defaults: UserDefaults = .standard,
         cloudKitManager: CloudKitManager = .shared,
-        loadCloud: Bool = true
+        loadCloudOnLaunch: Bool = true
     ) {
         self.defaults = defaults
         self.cloudKitManager = cloudKitManager
         loadLocal()
-        if loadCloud {
-            Task {
-                await loadCloud()
+        if loadCloudOnLaunch {
+            Task { [weak self] in
+                await self?.loadCloud()
             }
         } else {
             seedInitialBinsIfNeeded()
@@ -70,7 +84,7 @@ final class AppState {
         }
 
         // Load API Key from Keychain
-        if let data = KeychainHelper.standard.read(service: apiKeyService, account: apiKeyAccount),
+        if let data = readKeychain(service: apiKeyService, account: apiKeyAccount),
            let key = String(data: data, encoding: .utf8) {
             openAIKey = key
         }
@@ -84,9 +98,9 @@ final class AppState {
 
         // Save API Key to Keychain
         if !openAIKey.isEmpty, let data = openAIKey.data(using: .utf8) {
-            KeychainHelper.standard.save(data, service: apiKeyService, account: apiKeyAccount)
+            saveKeychain(data, service: apiKeyService, account: apiKeyAccount)
         } else if openAIKey.isEmpty {
-            KeychainHelper.standard.delete(service: apiKeyService, account: apiKeyAccount)
+            deleteKeychain(service: apiKeyService, account: apiKeyAccount)
         }
     }
 
@@ -105,8 +119,9 @@ final class AppState {
         let item = Item(rawText: trimmed)
         items.insert(item, at: 0)
         draftText = ""
+        let manager = cloudKitManager
         Task {
-            await cloudKitManager.saveItem(item)
+            await manager.saveItem(item)
         }
         save()
     }
@@ -117,8 +132,9 @@ final class AppState {
             items[index].binId = bin.id
             items[index].status = .processed
             let updatedItem = items[index]
+            let manager = cloudKitManager
             Task {
-                await cloudKitManager.saveItem(updatedItem)
+                await manager.saveItem(updatedItem)
             }
             save()
         }
@@ -128,11 +144,51 @@ final class AppState {
     func deleteItem(_ item: Item) {
         if let index = items.firstIndex(where: { $0.id == item.id }) {
             items.remove(at: index)
+            let manager = cloudKitManager
             Task {
-                await cloudKitManager.deleteItem(item)
+                await manager.deleteItem(item)
             }
             save()
         }
+    }
+
+    // MARK: - Keychain
+
+    private func saveKeychain(_ data: Data, service: String, account: String) {
+        let query: CFDictionary = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service,
+            kSecAttrAccount: account,
+            kSecValueData: data,
+        ] as CFDictionary
+
+        SecItemDelete(query)
+        SecItemAdd(query, nil)
+    }
+
+    private func readKeychain(service: String, account: String) -> Data? {
+        let query: CFDictionary = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service,
+            kSecAttrAccount: account,
+            kSecReturnData: true,
+            kSecMatchLimit: kSecMatchLimitOne,
+        ] as CFDictionary
+
+        var dataTypeRef: AnyObject?
+        let status = SecItemCopyMatching(query, &dataTypeRef)
+        guard status == errSecSuccess else { return nil }
+        return dataTypeRef as? Data
+    }
+
+    private func deleteKeychain(service: String, account: String) {
+        let query: CFDictionary = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service,
+            kSecAttrAccount: account,
+        ] as CFDictionary
+
+        SecItemDelete(query)
     }
 
     private func seedInitialBinsIfNeeded(saveToCloud: Bool = false) {
@@ -148,9 +204,10 @@ final class AppState {
 
         guard saveToCloud else { return }
 
+        let manager = cloudKitManager
         Task {
             for bin in initialBins {
-                await cloudKitManager.saveBin(bin)
+                await manager.saveBin(bin)
             }
         }
     }

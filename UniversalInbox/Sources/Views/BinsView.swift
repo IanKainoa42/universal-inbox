@@ -54,7 +54,11 @@ struct BinsView: View {
                         Label("Bins", systemImage: "archivebox")
                     }
                 }
+#if os(macOS)
+                .listStyle(.inset)
+#else
                 .listStyle(.insetGrouped)
+#endif
             }
         }
         .navigationTitle("Bins")

@@ -29,14 +29,6 @@ struct ContentView: View {
             }
             .tag(2)
         }
-        .commands {
-            CommandGroup(replacing: .newItem) {
-                Button("New Capture") {
-                    selectedTab = 0
-                }
-                .keyboardShortcut("n", modifiers: .command)
-            }
-        }
     }
 }
 
