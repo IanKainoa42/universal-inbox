@@ -11,6 +11,7 @@ final class AppState {
     // 1. Data Storage: Currently using UserDefaults for simplicity.
     //    TODO: Migrate to a more secure storage solution (e.g., Encrypted CoreData or SwiftData with FileProtection)
     //    before production release to ensure user privacy and data security.
+    //    [Nightshift 2026-02-26] Verified: App is currently using UserDefaults and CloudKit. No SwiftData migration performed yet.
     // 2. AI Integration: When integrating with OpenAI or other AI providers:
     //    - Ensure API keys are stored securely in Keychain (implemented).
     //    - Do not send PII (Personally Identifiable Information) to the AI service unless strictly necessary and with user consent.
