@@ -22,11 +22,14 @@ struct BinsView: View {
                         if inboxItems.isEmpty {
                             Text("Inbox is empty")
                                 .foregroundStyle(.secondary)
+                                .accessibilityLabel("Inbox is empty")
                                 .listRowBackground(Color.clear)
                         } else {
                             ForEach(inboxItems) { item in
                                 Text(item.rawText)
                                     .lineLimit(2)
+                                    .accessibilityLabel("Inbox item: \(item.rawText)")
+                                    .accessibilityHint("Swipe left to delete")
                             }
                             .onDelete(perform: deleteItems)
                         }
@@ -38,6 +41,7 @@ struct BinsView: View {
                         if appState.bins.isEmpty {
                             Text("No bins")
                                 .foregroundStyle(.secondary)
+                                .accessibilityLabel("No bins created yet")
                                 .listRowBackground(Color.clear)
                         } else {
                             ForEach(appState.bins) { bin in
@@ -48,6 +52,8 @@ struct BinsView: View {
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
+                                .accessibilityElement(children: .combine)
+                                .accessibilityLabel("Bin: \(bin.name), \(bin.description)")
                             }
                         }
                     } header: {

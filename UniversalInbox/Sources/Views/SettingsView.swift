@@ -8,6 +8,8 @@ struct SettingsView: View {
             Section("AI Configuration") {
                 SecureField("OpenAI API Key", text: Bindable(appState).openAIKey)
                     .textContentType(.password)
+                    .accessibilityLabel("OpenAI API Key")
+                    .accessibilityHint("Enter your OpenAI API key for AI classification")
 
                 Text("API Key is stored securely in Keychain.")
                     .font(.caption)

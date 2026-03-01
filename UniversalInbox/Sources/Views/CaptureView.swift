@@ -16,6 +16,8 @@ struct CaptureView: View {
                 .focused($isFocused)
                 .scrollContentBackground(.hidden)  // Makes background transparent/cleaner
                 .disabled(isLoading)
+                .accessibilityLabel("Capture text input")
+                .accessibilityHint("Type your thought or note here to capture it")
 
             HStack {
                 Spacer()
@@ -26,12 +28,15 @@ struct CaptureView: View {
                 }) {
                     if isLoading {
                         ProgressView()
+                            .accessibilityLabel("Saving capture")
                             #if os(iOS)
                             .tint(.white)
                             #endif
                     } else {
                         Text("Capture")
                             .bold()
+                            .accessibilityLabel("Capture")
+                            .accessibilityHint("Saves your note to the inbox")
                     }
                 }
                 .buttonStyle(.borderedProminent)
@@ -46,6 +51,7 @@ struct CaptureView: View {
             ToolbarItem(placement: .primaryAction) {
                 if isLoading {
                     ProgressView()
+                        .accessibilityLabel("Saving capture")
                 } else {
                     Button("Capture") {
                         Task {
