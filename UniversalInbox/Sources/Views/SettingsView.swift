@@ -1,3 +1,11 @@
+//
+//  SettingsView.swift
+//  UniversalInbox
+//
+//  User settings including AI configuration (OpenAI API key).
+//  API key stored securely in Keychain.
+//
+
 import SwiftUI
 
 struct SettingsView: View {

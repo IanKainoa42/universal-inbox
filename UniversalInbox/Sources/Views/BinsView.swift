@@ -1,3 +1,11 @@
+//
+//  BinsView.swift
+//  UniversalInbox
+//
+//  Displays inbox items and user-defined bins for categorization.
+//  Supports swipe-to-delete for inbox items.
+//
+
 import SwiftUI
 
 struct BinsView: View {

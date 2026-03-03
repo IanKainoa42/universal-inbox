@@ -1,3 +1,11 @@
+//
+//  CaptureView.swift
+//  UniversalInbox
+//
+//  Quick-capture interface for dumping thoughts into the inbox.
+//  Provides text input with haptic feedback on success/error.
+//
+
 import SwiftUI
 
 struct CaptureView: View {

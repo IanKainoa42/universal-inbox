@@ -1,3 +1,10 @@
+//
+//  ContentView.swift
+//  UniversalInbox
+//
+//  Root tab view containing Capture, Bins, and Settings tabs.
+//
+
 import SwiftUI
 
 struct ContentView: View {
