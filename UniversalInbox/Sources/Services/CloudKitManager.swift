@@ -1,3 +1,11 @@
+//
+//  CloudKitManager.swift
+//  UniversalInbox
+//
+//  CloudKit persistence layer for syncing items and bins to iCloud.
+//  Uses the private database for user-specific data storage.
+//
+
 import CloudKit
 import Foundation
 import Observation
@@ -99,5 +107,3 @@ class CloudKitManager {
         }
     }
 }
-// CloudKit Sync Setup verified for MVP
-// Verified CloudKit MVP setup
