@@ -231,6 +231,8 @@ final class AppState {
     }
 }
 
+// MARK: - Errors
+
 enum AppError: LocalizedError {
     case emptyText
 
