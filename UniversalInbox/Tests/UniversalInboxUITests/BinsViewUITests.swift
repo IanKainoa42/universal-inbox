@@ -1,3 +1,10 @@
+//
+//  BinsViewUITests.swift
+//  UniversalInboxUITests
+//
+//  UI tests for the Bins view list display and default bins.
+//
+
 import XCTest
 
 final class BinsViewUITests: XCTestCase {

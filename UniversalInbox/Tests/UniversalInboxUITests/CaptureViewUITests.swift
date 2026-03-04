@@ -1,3 +1,10 @@
+//
+//  CaptureViewUITests.swift
+//  UniversalInboxUITests
+//
+//  UI tests for the Capture view text entry flow.
+//
+
 import XCTest
 
 final class CaptureViewUITests: XCTestCase {

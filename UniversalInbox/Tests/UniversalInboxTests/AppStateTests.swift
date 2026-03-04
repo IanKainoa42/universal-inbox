@@ -1,3 +1,10 @@
+//
+//  AppStateTests.swift
+//  UniversalInboxTests
+//
+//  Unit tests for AppState initialization, persistence, and draft text handling.
+//
+
 import XCTest
 @testable import UniversalInbox
 

@@ -1,3 +1,10 @@
+//
+//  UniversalInboxUITests.swift
+//  UniversalInboxUITests
+//
+//  Basic app launch verification.
+//
+
 import XCTest
 
 final class UniversalInboxUITests: XCTestCase {

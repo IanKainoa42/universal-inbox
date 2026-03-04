@@ -1,3 +1,10 @@
+//
+//  ModelTests.swift
+//  UniversalInboxTests
+//
+//  Unit tests for Item and Bin model initialization, coding, and edge cases.
+//
+
 import XCTest
 @testable import UniversalInbox
 

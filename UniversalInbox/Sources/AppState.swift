@@ -1,3 +1,11 @@
+//
+//  AppState.swift
+//  UniversalInbox
+//
+//  Shared observable state for the app. Manages items, bins, draft text,
+//  and API key persistence via UserDefaults, CloudKit, and Keychain.
+//
+
 import Foundation
 import Observation
 import Security
@@ -6,6 +14,9 @@ import Security
 @MainActor
 @Observable
 final class AppState {
+
+    // MARK: - Properties
+
     // SECURITY NOTE:
     // This app handles user data which may be sensitive.
     // 1. Data Storage: Currently using UserDefaults for simplicity.
@@ -29,6 +40,8 @@ final class AppState {
     private let draftTextKey = "draftText_v1"
     private let apiKeyService = "com.universalinbox.openai"
     private let apiKeyAccount = "openai_api_key"
+
+    // MARK: - Initialization
 
     /// Backward-compatible initializer label used in previews/tests.
     convenience init(
@@ -59,6 +72,8 @@ final class AppState {
             seedInitialBinsIfNeeded()
         }
     }
+
+    // MARK: - Persistence
 
     /// Loads local-only state (draft text) from UserDefaults.
     func loadLocal() {
@@ -191,6 +206,8 @@ final class AppState {
 
         SecItemDelete(query)
     }
+
+    // MARK: - Seed Data
 
     private func seedInitialBinsIfNeeded(saveToCloud: Bool = false) {
         guard bins.isEmpty else { return }

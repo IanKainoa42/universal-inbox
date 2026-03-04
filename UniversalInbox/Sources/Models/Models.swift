@@ -1,5 +1,15 @@
+//
+//  Models.swift
+//  UniversalInbox
+//
+//  Core data models: Item (captured text) and Bin (routing destination).
+//  Includes CloudKit record conversion for iCloud sync.
+//
+
 import CloudKit
 import Foundation
+
+// MARK: - Item Status
 
 /// Represents the processing state of a captured item.
 enum ItemStatus: String, Codable {
@@ -7,6 +17,8 @@ enum ItemStatus: String, Codable {
     case processed
     case archived
 }
+
+// MARK: - Item
 
 /// A single captured item that can be routed into a bin.
 struct Item: Identifiable, Codable, Equatable {
@@ -56,6 +68,8 @@ struct Item: Identifiable, Codable, Equatable {
         return record
     }
 }
+
+// MARK: - Bin
 
 /// A user-defined destination for routing items.
 struct Bin: Identifiable, Codable, Equatable {
